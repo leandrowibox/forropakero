@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forró Paquerô</title>
+
+<!-- Fontes -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Ícones -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+
+body{
+background:linear-gradient(180deg,#0f0f0f,#000);
+color:#fff;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:420px;
+background:#121212;
+border-radius:18px;
+padding:22px;
+box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+.cover{
+width:100%;
+border-radius:14px;
+margin-bottom:18px;
+}
+
+.title{font-size:22px;font-weight:700;text-align:center}
+.subtitle{font-size:14px;opacity:.8;text-align:center;margin-bottom:18px}
+
+.btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:14px;
+border-radius:12px;
+text-decoration:none;
+font-weight:600;
+margin-bottom:12px;
+transition:.2s;
+}
+
+.btn:hover{transform:scale(1.03)}
+.btn:active{transform:scale(.97)}
+
+.spotify{background:#1db954;color:#000}
+.apple{background:#fff;color:#000}
+.youtube{background:#ff0000;color:#fff}
+.deezer{background:#ef5466;color:#fff}
+.suamusica{background:#ff7a00;color:#fff}
+.toca{background:#4a90e2;color:#fff}
+
+.whatsapp{
+background:#25d366;
+color:#000;
+animation:pulse 1.6s infinite;
+}
+
+.agendaBtn{
+background:#9b59b6;
+color:#fff;
+animation:pulse 1.6s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(255,255,255,.3)}
+70%{box-shadow:0 0 0 14px transparent}
+100%{box-shadow:0 0 0 0 transparent}
+}
+
+.separator{
+height:1px;
+background:rgba(255,255,255,.1);
+margin:18px 0;
+}
+
+/* AGENDA */
+.agenda{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#0f0f0f;
+padding:20px;
+display:none;
+overflow:auto;
+z-index:10;
+}
+
+.voltar{
+text-align:center;
+color:#25d366;
+font-weight:700;
+margin-bottom:20px;
+cursor:pointer;
+}
+
+.month{
+background:#121212;
+padding:16px;
+border-radius:14px;
+margin-bottom:14px;
+cursor:pointer;
+text-align:center;
+}
+
+.month h3{
+font-size:18px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+}
+
+.events{display:none;margin-top:14px}
+
+.event{
+background:#1c1c1c;
+padding:12px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.event.hoje{
+background:#25d366;
+color:#fff;
+margin-left:12px;
+animation:pulseHoje 1.5s infinite;
+}
+
+@keyframes pulseHoje{
+0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}
+70%{box-shadow:0 0 0 14px transparent}
+100%{box-shadow:0 0 0 0 transparent}
+}
+
+.data{font-weight:700}
+.hojeTag{margin-left:8px;font-weight:700}
+
+footer{text-align:center;font-size:12px;opacity:.6;margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<img src="https://i.postimg.cc/MpGt9ZKy/BANDA.png" class="cover">
+
+<div class="title">Forró Paquerô</div>
+<div class="subtitle">A mais eclética de Teresina</div>
+
+<a class="btn whatsapp" href="https://wa.me/558681663671" target="_blank">
+<i class="fab fa-whatsapp"></i>Fale Conosco
+</a>
+
+<div class="btn agendaBtn" onclick="abrirAgenda()">
+<i class="fa fa-calendar"></i>Agenda
+</div>
+
+<div class="separator"></div>
+
+<a class="btn spotify" href="#"><i class="fab fa-spotify"></i>Spotify</a>
+<a class="btn apple" href="#"><i class="fab fa-apple"></i>Apple Music</a>
+<a class="btn youtube" href="#"><i class="fab fa-youtube"></i>YouTube</a>
+<a class="btn deezer" href="#"><i class="fab fa-deezer"></i>Deezer</a>
+<a class="btn suamusica" href="#"><i class="fa fa-music"></i>Sua Música</a>
+<a class="btn toca" href="#"><i class="fa fa-play"></i>Toca Aqui</a>
+
+<footer>© 2025 Forró Paquerô</footer>
+</div>
+
+<div class="agenda" id="agenda">
+<div class="voltar" onclick="fecharAgenda()">← Voltar</div>
+<div id="agendaConteudo"></div>
+</div>
+
+<!-- 🔊 PLAYER SOUNDCLOUD INVISÍVEL -->
+<div style="
+position:fixed;
+bottom:0;
+left:0;
+width:1px;
+height:1px;
+opacity:0;
+pointer-events:none;
+overflow:hidden;
+z-index:-1;
+">
+<iframe 
+  width="1" 
+  height="1" 
+  scrolling="no" 
+  frameborder="no" 
+  allow="autoplay"
+  src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2237383631&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
+</iframe>
+</div>
+
+<script>
+const sheetURL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR6TQXj9Rsq2TJr5QGQM2dcUGI7QCiO24-Y4Hr12M28BO3U0s9B0wNXTdj772LumtxhI3-o4P5xy9Ry/pub?output=csv';
+
+function abrirAgenda(){
+ document.getElementById('agenda').style.display='block';
+ montarAgenda();
+}
+
+function fecharAgenda(){
+ document.getElementById('agenda').style.display='none';
+}
+
+async function montarAgenda(){
+ const container=document.getElementById('agendaConteudo');
+ container.innerHTML='';
+
+ const res=await fetch(sheetURL);
+ const csv=await res.text();
+ const linhas=csv.trim().split('\n').slice(1);
+
+ const eventos=[];
+
+ linhas.forEach(l=>{
+  const col=l.split(',');
+  const data=col[0];
+  const hora=col[1];
+  const local=col[2];
+  const cidade=col[3];
+  const endereco=col.slice(4).join(',');
+
+  const [dia,mes,ano]=data.split('/');
+  const dataISO=`${ano}-${mes.padStart(2,'0')}-${dia.padStart(2,'0')}`;
+  const dataObj=new Date(dataISO);
+
+  eventos.push({
+   dataISO,
+   dataObj,
+   hora,
+   local,
+   cidade,
+   endereco,
+   mes:dataObj.getMonth(),
+   ano:dataObj.getFullYear()
+  });
+ });
+
+ const grupos={};
+
+ eventos.forEach(e=>{
+  const chave=`${e.ano}-${e.mes}`;
+  if(!grupos[chave]) grupos[chave]=[];
+  grupos[chave].push(e);
+ });
+
+ Object.keys(grupos)
+ .sort((a,b)=>new Date(a.split('-')[0],a.split('-')[1]) - new Date(b.split('-')[0],b.split('-')[1]))
+ .forEach(chave=>{
+  const evMes=grupos[chave];
+  const d=new Date(evMes[0].ano, evMes[0].mes);
+  const nomeMes=d.toLocaleString('pt-BR',{month:'long'}).toUpperCase();
+
+  const div=document.createElement('div');
+  div.className='month';
+  div.innerHTML=`<h3>${nomeMes} ${d.getFullYear()} <span>➕</span></h3><div class="events"></div>`;
+
+  const evDiv=div.querySelector('.events');
+
+  evMes.forEach(ev=>{
+   const inicio=new Date(`${ev.dataISO}T${ev.hora}`);
+   const hoje=inicio.toDateString()===new Date().toDateString();
+
+   evDiv.innerHTML+=`
+   <div class="event ${hoje?'hoje':''}">
+    <div class="data">
+     ${inicio.toLocaleDateString('pt-BR')}
+     ${hoje?'<span class="hojeTag">HOJE</span>':''}
+    </div>
+    <div>Hora: ${ev.hora}</div>
+    <div>Local: ${ev.local}</div>
+    <div>Endereço: ${ev.cidade} - ${ev.endereco}</div>
+   </div>`;
+  });
+
+  div.onclick=()=>{
+   const aberto=evDiv.style.display==='block';
+   evDiv.style.display=aberto?'none':'block';
+   div.querySelector('span').textContent=aberto?'➕':'➖';
+  };
+
+  container.appendChild(div);
+ });
+}
+</script>
+
+</body>
+</html>
